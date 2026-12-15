@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "zombiegolems",
+  "version": "${version}",
+  "name": "Zombie Golems",
+  "description": "Zombie villagers sometimes raise zombie golems, more often in groups, and an Infected Core cuts hostile spawns nearby.",
+  "authors": [
+    "cjber"
+  ],
+  "contact": {
+    "homepage": "https://peon.gg/requests/27",
+    "sources": "https://github.com/cjber/zombie-golems",
+    "issues": "https://github.com/cjber/zombie-golems/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/zombiegolems/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.cjber.zombiegolems.ZombieGolems"
+    ],
+    "client": [
+      "dev.cjber.zombiegolems.client.ZombieGolemsClient"
+    ]
+  },
+  "mixins": [
+    "zombiegolems.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
