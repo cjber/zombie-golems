@@ -51,7 +51,6 @@ public final class GolemSpawner {
   public static boolean trySpawn(
       ServerWorld world, ZombieVillagerEntity villager, ZombieGolemsConfig config, double roll) {
     if (world.getDifficulty() == Difficulty.PEACEFUL
-        || !world.getGameRules().getBoolean(GameRules.DO_MOB_SPAWNING)
         || !villager.isAlive()
         || villager.isConverting()
         || villager.isBaby()) {
