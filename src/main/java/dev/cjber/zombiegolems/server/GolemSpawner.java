@@ -16,6 +16,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.GameRules;
 
 public final class GolemSpawner {
   private static final int SPAWN_ATTEMPTS = 24;
@@ -33,7 +34,9 @@ public final class GolemSpawner {
 
   public static void runCycle(
       ServerWorld world, ZombieGolemsConfig config, DoubleSupplier rollSupplier) {
-    if (world.getDifficulty() == Difficulty.PEACEFUL) {
+    if (world.getDifficulty() == Difficulty.PEACEFUL
+        || world.getPlayers().isEmpty()
+        || !world.getGameRules().getBoolean(GameRules.DO_MOB_SPAWNING)) {
       return;
     }
     List<? extends ZombieVillagerEntity> villagers =
@@ -48,6 +51,7 @@ public final class GolemSpawner {
   public static boolean trySpawn(
       ServerWorld world, ZombieVillagerEntity villager, ZombieGolemsConfig config, double roll) {
     if (world.getDifficulty() == Difficulty.PEACEFUL
+        || !world.getGameRules().getBoolean(GameRules.DO_MOB_SPAWNING)
         || !villager.isAlive()
         || villager.isConverting()
         || villager.isBaby()) {
