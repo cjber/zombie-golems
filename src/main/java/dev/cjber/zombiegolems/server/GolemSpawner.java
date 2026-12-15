@@ -19,7 +19,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.GameRules;
 
 public final class GolemSpawner {
-  private static final int SPAWN_ATTEMPTS = 24;
+  private static final int SPAWN_ATTEMPTS = 64;
 
   private GolemSpawner() {}
 
@@ -70,21 +70,15 @@ public final class GolemSpawner {
     if (!GolemSpawnMath.underCap(nearbyGolems, config.maxGolemsNearby)) {
       return false;
     }
-    BlockPos spawnPos = findSpawnPos(world, villager.getBlockPos(), world.random);
-    if (spawnPos == null) {
-      return false;
-    }
     ZombieGolemEntity golem = ModEntities.ZOMBIE_GOLEM.create(world);
     if (golem == null) {
       return false;
     }
-    golem.refreshPositionAndAngles(
-        spawnPos.getX() + 0.5,
-        spawnPos.getY(),
-        spawnPos.getZ() + 0.5,
-        world.random.nextFloat() * 360.0F,
-        0.0F);
-    if (!golem.canSpawn(world) || !world.isSpaceEmpty(golem) || !world.spawnEntity(golem)) {
+    BlockPos spawnPos = findSpawnPos(world, villager, golem);
+    if (spawnPos == null) {
+      return false;
+    }
+    if (!world.spawnEntity(golem)) {
       return false;
     }
     world.playSound(
@@ -121,7 +115,10 @@ public final class GolemSpawner {
         .size();
   }
 
-  private static BlockPos findSpawnPos(ServerWorld world, BlockPos origin, Random random) {
+  private static BlockPos findSpawnPos(
+      ServerWorld world, ZombieVillagerEntity villager, ZombieGolemEntity golem) {
+    BlockPos origin = villager.getBlockPos();
+    Random random = world.random;
     for (int attempt = 0; attempt < SPAWN_ATTEMPTS; attempt++) {
       int dx = random.nextInt(9) - 4;
       int dz = random.nextInt(9) - 4;
@@ -142,7 +139,11 @@ public final class GolemSpawner {
         if (!belowState.isSolidBlock(world, below)) {
           continue;
         }
-        return pos;
+        golem.refreshPositionAndAngles(
+            pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+        if (golem.canSpawn(world) && world.isSpaceEmpty(golem)) {
+          return pos;
+        }
       }
     }
     return null;
