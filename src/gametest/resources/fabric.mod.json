@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "zombiegolems-gametest",
+  "version": "1.0.0",
+  "name": "Zombie Golems game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.cjber.zombiegolems.gametest.ZombieGolemsGameTest"
+    ]
+  },
+  "depends": {
+    "zombiegolems": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

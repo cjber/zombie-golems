@@ -1,0 +1,6 @@
+{
+  "entity.zombiegolems.zombie_golem": "Zombie Golem",
+  "item.zombiegolems.infected_core": "Infected Core",
+  "item.zombiegolems.infected_core.tooltip": "Cuts hostile spawns nearby while carried.",
+  "item.zombiegolems.zombie_golem_spawn_egg": "Zombie Golem Spawn Egg"
+}
