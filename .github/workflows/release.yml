@@ -67,4 +67,4 @@ jobs:
           game-versions: 1.21.1
           loaders: fabric
           java: 21
-          environment: client/server
+          environment: client | server
