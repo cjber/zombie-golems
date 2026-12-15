@@ -38,6 +38,12 @@ test {
 	useJUnitPlatform()
 }
 
+tasks.register('runGametest') {
+	group = 'verification'
+	description = 'Runs the server game tests (alias for runGameTest).'
+	dependsOn tasks.named('runGameTest')
+}
+
 processResources {
 	def version = project.version
 	inputs.property "version", version
@@ -50,7 +56,7 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 21
 	// classfile: dependency jars reference annotations not on the classpath; not our code.
-	it.options.compilerArgs += ['-Xlint:all,-classfile', '-Werror']
+	it.options.compilerArgs += ['-Xlint:all,-classfile,-processing', '-Werror']
 }
 
 java {

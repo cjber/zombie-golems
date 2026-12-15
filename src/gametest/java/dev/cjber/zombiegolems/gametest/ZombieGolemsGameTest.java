@@ -1,8 +1,10 @@
 package dev.cjber.zombiegolems.gametest;
 
+import dev.cjber.zombiegolems.ZombieGolems;
 import dev.cjber.zombiegolems.config.ZombieGolemsConfig;
 import dev.cjber.zombiegolems.entity.ZombieGolemEntity;
 import dev.cjber.zombiegolems.logic.GolemSpawnMath;
+import dev.cjber.zombiegolems.logic.SpawnSuppression;
 import dev.cjber.zombiegolems.registry.ModEntities;
 import dev.cjber.zombiegolems.registry.ModItems;
 import dev.cjber.zombiegolems.server.GolemSpawner;
@@ -86,6 +88,7 @@ public class ZombieGolemsGameTest implements FabricGameTest {
     if (!Registries.ENTITY_TYPE.getId(ModEntities.ZOMBIE_GOLEM).getPath().equals("zombie_golem")) {
       throw new AssertionError("zombie golem entity id is wrong");
     }
+    context.complete();
   }
 
   @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 100)
@@ -111,8 +114,10 @@ public class ZombieGolemsGameTest implements FabricGameTest {
     if (cores != 1) {
       throw new AssertionError("expected 1 infected core drop, got " + cores);
     }
+    context.complete();
   }
 
+  @SuppressWarnings("removal")
   @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 100)
   public void infectedCoreInInventoryCutsHostileSpawns(TestContext context) {
     buildFloor(context);
@@ -134,11 +139,12 @@ public class ZombieGolemsGameTest implements FabricGameTest {
     if (Math.abs(suppression - 0.75) > 1.0e-9) {
       throw new AssertionError("expected 0.75 spawn suppression, got " + suppression);
     }
-    if (!InfectedCoreSuppression.shouldCancel(world, target, 0.5, 32.0, 0.75)) {
+    if (!SpawnSuppression.cancelsSpawn(0.5, suppression)) {
       throw new AssertionError("a roll under the suppression chance should be cancelled");
     }
-    if (InfectedCoreSuppression.shouldCancel(world, target, 0.8, 32.0, 0.75)) {
+    if (SpawnSuppression.cancelsSpawn(0.8, suppression)) {
       throw new AssertionError("a roll above the suppression chance should be allowed");
     }
+    context.complete();
   }
 }
