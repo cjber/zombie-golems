@@ -4,6 +4,22 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- Zombie Golems now drop 2 to 4 iron ingots and 0 to 2 poppies as well as an Infected Core, with Looting adding extra iron ingots.
+- Zombie Golems attack village iron golems, which fight back.
+- Two advancements for defeating a Zombie Golem and collecting an Infected Core.
+- Config options for Zombie Golem health, attack damage and movement speed; `maxGolemsNearby` can be set to 0 to stop new golems rising.
+- Smoke particles when a Zombie Golem rises.
+- The Infected Core tooltip now shows the configured radius and spawn reduction.
+- Unit tests for config clamping and edge cases, and game tests for the golem cap, peaceful difficulty, baby villagers, loot, targeting, spawn egg and advancements.
+- Store description and metadata under `docs/`, third party notices and standards documentation.
+
+### Changed
+
+- The README and store description explain config keys, compatibility and multiplayer behaviour.
+- Release workflow checks the version field and runs tests; store upload only runs when the token is configured.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
