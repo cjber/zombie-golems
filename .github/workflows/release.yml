@@ -56,8 +56,7 @@ jobs:
       - name: Publish on CurseForge
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
-          # TODO: replace 0 with the CurseForge project id once the project is created.
-          curseforge-id: 0
+          curseforge-id: 1879346
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: build/libs/!(*-@(sources|javadoc)).jar
           name: Zombie Golems ${{ steps.version.outputs.version }}
