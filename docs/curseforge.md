@@ -20,3 +20,7 @@ Edit `config/zombiegolems.json` in your Minecraft folder to change the spawn int
 - Fabric API
 
 Server and client both need the mod.
+
+## Screenshots
+
+![A zombie golem beside a group of zombie villagers with an Infected Core in the hotbar](screenshots/zombie-golem.png)
