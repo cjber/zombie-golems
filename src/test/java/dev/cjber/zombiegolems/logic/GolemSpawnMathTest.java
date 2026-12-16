@@ -14,6 +14,7 @@ class GolemSpawnMathTest {
   @Test
   void noNearbyVillagersNeverSpawns() {
     assertEquals(0.0, GolemSpawnMath.spawnChance(0, BASE, PER_EXTRA, MAX));
+    assertEquals(0.0, GolemSpawnMath.spawnChance(-3, BASE, PER_EXTRA, MAX));
   }
 
   @Test
@@ -43,5 +44,6 @@ class GolemSpawnMathTest {
     assertTrue(GolemSpawnMath.underCap(1, 2));
     assertFalse(GolemSpawnMath.underCap(2, 2));
     assertFalse(GolemSpawnMath.underCap(3, 2));
+    assertFalse(GolemSpawnMath.underCap(0, 0));
   }
 }

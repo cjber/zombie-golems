@@ -1,6 +1,7 @@
 package dev.cjber.zombiegolems.entity;
 
-import dev.cjber.zombiegolems.registry.ModItems;
+import dev.cjber.zombiegolems.ZombieGolems;
+import dev.cjber.zombiegolems.config.ZombieGolemsConfig;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.IronGolemWanderAroundGoal;
@@ -29,11 +30,12 @@ public class ZombieGolemEntity extends IronGolemEntity implements Monster {
   }
 
   public static DefaultAttributeContainer.Builder createZombieGolemAttributes() {
+    ZombieGolemsConfig config = ZombieGolems.config();
     return MobEntity.createMobAttributes()
-        .add(EntityAttributes.GENERIC_MAX_HEALTH, 100.0)
-        .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.25)
+        .add(EntityAttributes.GENERIC_MAX_HEALTH, config.golemMaxHealth)
+        .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, config.golemMovementSpeed)
         .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0)
-        .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 15.0)
+        .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, config.golemAttackDamage)
         .add(EntityAttributes.GENERIC_STEP_HEIGHT, 1.0);
   }
 
@@ -47,6 +49,15 @@ public class ZombieGolemEntity extends IronGolemEntity implements Monster {
     this.targetSelector.add(1, new RevengeGoal(this));
     this.targetSelector.add(2, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     this.targetSelector.add(2, new ActiveTargetGoal<>(this, VillagerEntity.class, true));
+    this.targetSelector.add(
+        2,
+        new ActiveTargetGoal<>(
+            this,
+            IronGolemEntity.class,
+            10,
+            true,
+            false,
+            entity -> entity != this && !(entity instanceof ZombieGolemEntity)));
   }
 
   @Override
@@ -62,11 +73,5 @@ public class ZombieGolemEntity extends IronGolemEntity implements Monster {
   @Override
   protected ActionResult interactMob(PlayerEntity player, Hand hand) {
     return ActionResult.PASS;
-  }
-
-  @Override
-  protected void dropLoot(DamageSource source, boolean causedByPlayer) {
-    super.dropLoot(source, causedByPlayer);
-    this.dropItem(ModItems.INFECTED_CORE);
   }
 }

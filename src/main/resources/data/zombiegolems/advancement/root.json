@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "kill_golem": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "zombiegolems:zombie_golem"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "description": {
+      "translate": "advancements.zombiegolems.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "zombiegolems:zombie_golem_spawn_egg"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.zombiegolems.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "kill_golem"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

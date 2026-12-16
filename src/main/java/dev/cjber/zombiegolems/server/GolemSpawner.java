@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.mob.ZombieVillagerEntity;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -88,6 +89,16 @@ public final class GolemSpawner {
         SoundCategory.HOSTILE,
         1.0F,
         0.8F);
+    world.spawnParticles(
+        ParticleTypes.SMOKE,
+        spawnPos.getX() + 0.5,
+        spawnPos.getY() + 1.0,
+        spawnPos.getZ() + 0.5,
+        16,
+        0.45,
+        0.9,
+        0.45,
+        0.02);
     return true;
   }
 
