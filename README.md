@@ -38,19 +38,19 @@ Zombie Golems also spread:
 
 Cure a golem the way you cure a zombie villager. Splash it with a Potion of Weakness, then use a golden apple or an iron block on it. It stops attacking, glows with the Strength swirl, and after 3 minutes turns back into an ordinary Iron Golem.
 
-![A Zombie Golem surrounded by the swirl of a cure in progress](docs/screenshots/golem-curing.png)
+![A Zombie Golem with the yellow swirl of a cure in progress](docs/screenshots/golem-curing.png)
 
-*A Zombie Golem part way through a cure, with the Strength swirl around it.*
+*A Zombie Golem part way through a cure, with the yellow Strength swirl rising from it.*
 
 ## The Infected Core
 
 Carry an Infected Core anywhere in your inventory and hostile natural spawns within 32 blocks of you are cancelled 75% of the time. Mobs from spawners, eggs and commands are not affected. The tooltip shows the current radius and reduction. Two advancements track defeating a Zombie Golem and picking up its core.
 
-![An Infected Core and iron ingots on the ground where a Zombie Golem fell](docs/screenshots/infected-core-drop.png)
+![Loot and smoke where a Zombie Golem fell](docs/screenshots/infected-core-drop.png)
 
-*The drops of a defeated Zombie Golem: an Infected Core, iron ingots and poppies.*
+*Loot spilling from a defeated Zombie Golem in a cloud of smoke, with the village behind.*
 
-![The Infected Core tooltip in the inventory over a plains village in daylight](docs/screenshots/infected-core-tooltip.png)
+![The Infected Core tooltip in the inventory over a plains village at dusk](docs/screenshots/infected-core-tooltip.png)
 
 *The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%.*
 
@@ -58,9 +58,9 @@ Carry an Infected Core anywhere in your inventory and hostile natural spawns wit
 
 *An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight.*
 
-![The advancements screen over a plains village with both Zombie Golems advancements completed](docs/screenshots/advancements.png)
+![The Rust and Moss advancements tab over a plains village](docs/screenshots/advancements.png)
 
-*The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open.*
+*The Rust and Moss advancements tab with the Core Collection description open.*
 
 ## Config
 

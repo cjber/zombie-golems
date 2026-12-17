@@ -38,8 +38,8 @@ Install on both server and client. The mod works in singleplayer and on multipla
 |---|---|---|
 | screenshots/zombie-golem.png | Zombie Golem | A Zombie Golem with four zombie villagers in a plains village at dusk, with houses and torches around them. |
 | screenshots/golem-rising.png | Rising | A Zombie Golem rising between four zombie villagers, with the smoke that marks it. |
-| screenshots/golem-curing.png | Curing | A Zombie Golem part way through a cure, with the Strength swirl around it. |
-| screenshots/infected-core-drop.png | Drops | The drops of a defeated Zombie Golem: an Infected Core, iron ingots and poppies. |
+| screenshots/golem-curing.png | Curing | A Zombie Golem part way through a cure, with the yellow Strength swirl rising from it. |
+| screenshots/infected-core-drop.png | Drops | Loot spilling from a defeated Zombie Golem in a cloud of smoke, with the village behind. |
 | screenshots/iron-golem-vs-zombie-golem.png | Iron Golem and Zombie Golem | An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight. |
 | screenshots/infected-core-tooltip.png | Infected Core | The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%. |
-| screenshots/advancements.png | Advancements | The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open. |
+| screenshots/advancements.png | Advancements | The Rust and Moss advancements tab with the Core Collection description open. |

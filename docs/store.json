@@ -40,13 +40,13 @@
     {
       "file": "docs/screenshots/golem-curing.png",
       "title": "Curing",
-      "description": "A Zombie Golem part way through a cure, with the Strength swirl around it.",
+      "description": "A Zombie Golem part way through a cure, with the yellow Strength swirl rising from it.",
       "featured": false
     },
     {
       "file": "docs/screenshots/infected-core-drop.png",
       "title": "Drops",
-      "description": "The drops of a defeated Zombie Golem: an Infected Core, iron ingots and poppies.",
+      "description": "Loot spilling from a defeated Zombie Golem in a cloud of smoke, with the village behind.",
       "featured": false
     },
     {
@@ -64,7 +64,7 @@
     {
       "file": "docs/screenshots/advancements.png",
       "title": "Advancements",
-      "description": "The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open.",
+      "description": "The Rust and Moss advancements tab with the Core Collection description open.",
       "featured": false
     }
   ]
