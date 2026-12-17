@@ -1,14 +1,71 @@
 {
   "name": "Zombie Golems",
-  "summary": "Zombie villagers sometimes raise a hostile Zombie Golem, more often in a group, and its Infected Core cuts hostile spawns around you while carried.",
+  "slug": "zombie-golems",
+  "summary": "Zombie villagers raise hostile Zombie Golems; cure them or take an Infected Core that cuts hostile spawns.",
   "categories": [
     "mobs",
     "adventure"
   ],
-  "game_versions": [
-    "1.21.1"
+  "additional_categories": [
+    "game-mechanics"
   ],
   "loaders": [
     "fabric"
+  ],
+  "game_versions": [
+    "1.21.1"
+  ],
+  "client_side": "required",
+  "server_side": "required",
+  "license_id": "MIT",
+  "source_url": "https://github.com/cjber/zombie-golems",
+  "issues_url": "https://github.com/cjber/zombie-golems/issues",
+  "icon": "media/icon-400.png",
+  "curseforge": {
+    "project_name": "Raised by Zombie Villagers"
+  },
+  "gallery": [
+    {
+      "file": "docs/screenshots/zombie-golem.png",
+      "title": "Zombie Golem",
+      "description": "A Zombie Golem with four zombie villagers in a plains village at dusk, with houses and torches around them.",
+      "featured": true
+    },
+    {
+      "file": "docs/screenshots/golem-rising.png",
+      "title": "Rising",
+      "description": "A Zombie Golem rising between four zombie villagers, with the smoke that marks it.",
+      "featured": false
+    },
+    {
+      "file": "docs/screenshots/golem-curing.png",
+      "title": "Curing",
+      "description": "A Zombie Golem part way through a cure, with the Strength swirl around it.",
+      "featured": false
+    },
+    {
+      "file": "docs/screenshots/infected-core-drop.png",
+      "title": "Drops",
+      "description": "The drops of a defeated Zombie Golem: an Infected Core, iron ingots and poppies.",
+      "featured": false
+    },
+    {
+      "file": "docs/screenshots/iron-golem-vs-zombie-golem.png",
+      "title": "Iron Golem and Zombie Golem",
+      "description": "An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight.",
+      "featured": false
+    },
+    {
+      "file": "docs/screenshots/infected-core-tooltip.png",
+      "title": "Infected Core",
+      "description": "The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%.",
+      "featured": false
+    },
+    {
+      "file": "docs/screenshots/advancements.png",
+      "title": "Advancements",
+      "description": "The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open.",
+      "featured": false
+    }
   ]
 }

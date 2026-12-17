@@ -27,6 +27,7 @@ jar and publishes the GitHub release, plus CurseForge when `CURSEFORGE_TOKEN` is
 - Every user-facing change adds a bullet under `## [Unreleased]` in CHANGELOG.md.
 - A mixin states why the loader API cannot do the job.
 - `src/capture` is a test-only Fabric mod for `scripts/capture.sh`; it stays out of the release jar.
+- Behaviour other mods may want to change is a data pack tag (`data/zombiegolems/tags`), not a hard-coded type check.
 
 ## Standards
 
