@@ -21,6 +21,9 @@ public final class ZombieGolemsConfig {
   public double maxSpawnChance = 0.10;
   public int maxGolemsNearby = 2;
   public double golemCheckRadius = 32.0;
+  public double golemMaxHealth = 100.0;
+  public double golemAttackDamage = 15.0;
+  public double golemMovementSpeed = 0.25;
   public double coreRadius = 32.0;
   public double coreSpawnReduction = 0.75;
 
@@ -34,7 +37,7 @@ public final class ZombieGolemsConfig {
     try (Reader reader = Files.newBufferedReader(path)) {
       ZombieGolemsConfig loaded = GSON.fromJson(reader, ZombieGolemsConfig.class);
       ZombieGolemsConfig config = loaded != null ? loaded : new ZombieGolemsConfig();
-      config.clamp();
+      config.sanitize();
       save(path, config);
       return config;
     } catch (IOException | JsonParseException e) {
@@ -43,34 +46,30 @@ public final class ZombieGolemsConfig {
     }
   }
 
-  private void clamp() {
+  public void sanitize() {
     spawnIntervalTicks = clamp(spawnIntervalTicks, 1, 72000);
-    villagerScanRadius = positive(villagerScanRadius, 16.0, 1.0, 64.0);
-    baseSpawnChance = probability(baseSpawnChance, 0.01, 1.0);
-    perExtraVillagerChance = probability(perExtraVillagerChance, 0.01, 1.0);
-    maxSpawnChance = probability(maxSpawnChance, 0.10, 1.0);
-    maxGolemsNearby = clamp(maxGolemsNearby, 1, 64);
-    golemCheckRadius = positive(golemCheckRadius, 32.0, 1.0, 128.0);
-    coreRadius = positive(coreRadius, 32.0, 1.0, 128.0);
-    coreSpawnReduction = probability(coreSpawnReduction, 0.75, 1.0);
+    villagerScanRadius = bounded(villagerScanRadius, 16.0, 1.0, 64.0);
+    baseSpawnChance = bounded(baseSpawnChance, 0.01, 0.0, 1.0);
+    perExtraVillagerChance = bounded(perExtraVillagerChance, 0.01, 0.0, 1.0);
+    maxSpawnChance = bounded(maxSpawnChance, 0.10, 0.0, 1.0);
+    maxGolemsNearby = clamp(maxGolemsNearby, 0, 64);
+    golemCheckRadius = bounded(golemCheckRadius, 32.0, 1.0, 128.0);
+    golemMaxHealth = bounded(golemMaxHealth, 100.0, 1.0, 2048.0);
+    golemAttackDamage = bounded(golemAttackDamage, 15.0, 0.0, 1024.0);
+    golemMovementSpeed = bounded(golemMovementSpeed, 0.25, 0.01, 2.0);
+    coreRadius = bounded(coreRadius, 32.0, 1.0, 128.0);
+    coreSpawnReduction = bounded(coreSpawnReduction, 0.75, 0.0, 1.0);
   }
 
   private static int clamp(int value, int min, int max) {
     return Math.max(min, Math.min(max, value));
   }
 
-  private static double positive(double value, double fallback, double min, double max) {
+  private static double bounded(double value, double fallback, double min, double max) {
     if (!Double.isFinite(value)) {
       return fallback;
     }
     return Math.max(min, Math.min(max, value));
-  }
-
-  private static double probability(double value, double fallback, double max) {
-    if (!Double.isFinite(value)) {
-      return fallback;
-    }
-    return Math.max(0.0, Math.min(max, value));
   }
 
   private static void save(Path path, ZombieGolemsConfig config) {

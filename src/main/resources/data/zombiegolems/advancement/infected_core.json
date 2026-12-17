@@ -1,0 +1,33 @@
+{
+  "parent": "zombiegolems:root",
+  "criteria": {
+    "has_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "zombiegolems:infected_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.zombiegolems.infected_core.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "zombiegolems:infected_core"
+    },
+    "title": {
+      "translate": "advancements.zombiegolems.infected_core.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

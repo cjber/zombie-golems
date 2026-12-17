@@ -1,0 +1,14 @@
+{
+  "name": "Zombie Golems",
+  "summary": "Zombie villagers sometimes raise a hostile Zombie Golem, more often in a group, and its Infected Core cuts hostile spawns around you while carried.",
+  "categories": [
+    "mobs",
+    "adventure"
+  ],
+  "game_versions": [
+    "1.21.1"
+  ],
+  "loaders": [
+    "fabric"
+  ]
+}

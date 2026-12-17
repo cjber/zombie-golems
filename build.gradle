@@ -14,6 +14,29 @@ loom {
 	}
 }
 
+sourceSets {
+	capture {
+		compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+		compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+		runtimeClasspath += output + compileClasspath + sourceSets.main.runtimeClasspath
+		runtimeClasspath += sourceSets.client.runtimeClasspath
+	}
+}
+
+loom {
+	mods {
+		zombiegolems_capture { sourceSet sourceSets.capture }
+	}
+	runs {
+		captureClient {
+			client()
+			name 'Zombie Golems Capture Client'
+			source sourceSets.capture
+			runDir 'run'
+		}
+	}
+}
+
 fabricApi {
 	configureTests {
 		createSourceSet = true

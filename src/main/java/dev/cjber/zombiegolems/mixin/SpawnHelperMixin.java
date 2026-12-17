@@ -16,6 +16,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * Cancels natural monster spawns near players carrying an Infected Core. Fabric API has no event
+ * that can veto a spawn at the point where vanilla has already chosen the position, so this hooks
+ * the narrow {@code SpawnHelper.canSpawn} check instead.
+ */
 @Mixin(SpawnHelper.class)
 public abstract class SpawnHelperMixin {
   @Inject(method = "canSpawn", at = @At("RETURN"), cancellable = true)

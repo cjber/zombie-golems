@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+    env:
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,9 +28,6 @@ jobs:
         with:
           java-version: '21'
           distribution: 'microsoft'
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          cache-disabled: true
       - name: Check the tag matches the version
         id: version
         run: |
@@ -37,8 +36,12 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match version=$version in gradle.properties."
             exit 1
           fi
+          if ! grep -q "\"version\": \"\${version}\"" src/main/resources/fabric.mod.json; then
+            echo "::error::src/main/resources/fabric.mod.json must keep \"version\": \"\${version}\"."
+            exit 1
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - run: ./gradlew spotlessCheck build
+      - run: ./gradlew --no-daemon spotlessCheck build runGametest
       - name: Write the release notes
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -54,10 +57,11 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: gh release create "$GITHUB_REF_NAME" --title "Zombie Golems $VERSION" --notes-file notes.md "build/libs/zombie-golems-$VERSION.jar"
       - name: Publish on CurseForge
+        if: ${{ env.CURSEFORGE_TOKEN != '' }}
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
           curseforge-id: 1879346
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          curseforge-token: ${{ env.CURSEFORGE_TOKEN }}
           files: build/libs/!(*-@(sources|javadoc)).jar
           name: Zombie Golems ${{ steps.version.outputs.version }}
           version: ${{ steps.version.outputs.version }}

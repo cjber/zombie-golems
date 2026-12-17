@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "zombiegolems_capture",
+  "version": "1.0.0",
+  "name": "Zombie Golems Capture",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.cjber.zombiegolems.capture.CaptureClient"
+    ]
+  },
+  "depends": {
+    "zombiegolems": "*",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "fabric-api": "*"
+  }
+}
