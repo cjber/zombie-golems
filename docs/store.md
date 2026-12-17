@@ -20,18 +20,18 @@ Install on both server and client. The mod works in singleplayer and on multipla
 
 ## Screenshots
 
-![A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns](screenshots/zombie-golem.png)
+![A Zombie Golem with four zombie villagers in a plains village at dusk](screenshots/zombie-golem.png)
 
-*A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns.*
+*A Zombie Golem with four zombie villagers in a plains village at dusk, with houses and torches around them.*
 
-![An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall](screenshots/iron-golem-vs-zombie-golem.png)
+![An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight](screenshots/iron-golem-vs-zombie-golem.png)
 
-*An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall.*
+*An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight.*
 
-![The Infected Core tooltip in the inventory](screenshots/infected-core-tooltip.png)
+![The Infected Core tooltip in the inventory over a plains village in daylight](screenshots/infected-core-tooltip.png)
 
-*The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%.*
+*The Infected Core tooltip in the inventory over a plains village shows that carrying it cuts hostile spawns within 32 blocks by 75%.*
 
-![The advancements screen with both Zombie Golems advancements completed](screenshots/advancements.png)
+![The advancements screen over a plains village with both Zombie Golems advancements completed](screenshots/advancements.png)
 
-*The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open.*
+*The advancements screen over a plains village with Rust and Moss and Core Collection completed and the Core Collection description open.*

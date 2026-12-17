@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild docs/screenshots from a fresh flat world with the mod loaded.
+# Rebuild docs/screenshots from a fresh natural village world with the mod loaded.
 # Runs the client on its own Xvfb display and never on the user's desktop.
 set -euo pipefail
 cd "$(dirname "$0")/.."

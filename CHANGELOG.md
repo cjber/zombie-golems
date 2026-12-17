@@ -18,6 +18,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Changed
 
+- The Zombie Golem texture is redrawn pixel by pixel from the Iron Golem UV layout and shading with a sick grey-green iron palette, moss, rot, exposed cracks, vines and a zombie face, and the mod icon and README and store screenshots are rebuilt from it.
+- The README and store screenshots are recaptured in a natural plains village at dusk and in daylight.
 - The mod icon is rebuilt from the Zombie Golem entity texture and Infected Core sprite.
 - The README and store description explain config keys, compatibility and multiplayer behaviour.
 - Release workflow checks the version field and runs tests; store upload only runs when the token is configured.

@@ -7,9 +7,9 @@ Zombie Golems is a Fabric mod for Minecraft 1.21.1. Zombie villagers sometimes r
 [![CI](https://github.com/cjber/zombie-golems/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/zombie-golems/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/zombie-golems)](https://github.com/cjber/zombie-golems/releases)
 
-![A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns](docs/screenshots/zombie-golem.png)
+![A Zombie Golem with four zombie villagers in a plains village at dusk](docs/screenshots/zombie-golem.png)
 
-*A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns.*
+*A Zombie Golem with four zombie villagers in a plains village at dusk, with houses and torches around them.*
 
 ## Install
 
@@ -30,17 +30,17 @@ Find a group of zombie villagers and wait. After a few cycles a Zombie Golem ris
 
 ## Screenshots
 
-![An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall](docs/screenshots/iron-golem-vs-zombie-golem.png)
+![An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight](docs/screenshots/iron-golem-vs-zombie-golem.png)
 
-*An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall.*
+*An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight.*
 
-![The Infected Core tooltip in the inventory](docs/screenshots/infected-core-tooltip.png)
+![The Infected Core tooltip in the inventory over a plains village in daylight](docs/screenshots/infected-core-tooltip.png)
 
-*The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%.*
+*The Infected Core tooltip in the inventory over a plains village shows that carrying it cuts hostile spawns within 32 blocks by 75%.*
 
-![The advancements screen with both Zombie Golems advancements completed](docs/screenshots/advancements.png)
+![The advancements screen over a plains village with both Zombie Golems advancements completed](docs/screenshots/advancements.png)
 
-*The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open.*
+*The advancements screen over a plains village with Rust and Moss and Core Collection completed and the Core Collection description open.*
 
 ## Config
 

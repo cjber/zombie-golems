@@ -11,7 +11,7 @@ and an Infected Core cuts hostile spawns nearby while carried.
 ./gradlew spotlessCheck build  # gate: format check, compile with -Xlint:all -Werror, unit tests, jar in build/libs
 ./gradlew runGametest          # headless server game tests
 ./gradlew runClient            # client check; use xvfb-run on a headless machine
-scripts/capture.sh             # rebuild docs/screenshots on Xvfb from a fresh flat world
+scripts/capture.sh             # rebuild docs/screenshots on Xvfb in a fresh natural village world
 ```
 
 Release: bump `version` in `gradle.properties` and add its `CHANGELOG.md` section, commit on `main`, then
