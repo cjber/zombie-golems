@@ -14,9 +14,11 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - The Infected Core tooltip now shows the configured radius and spawn reduction.
 - Unit tests for config clamping and edge cases, and game tests for the golem cap, peaceful difficulty, baby villagers, loot, targeting, spawn egg and advancements.
 - Store description and metadata under `docs/`, third party notices and standards documentation.
+- Real in-game screenshots in the README and store description covering a Zombie Golem with zombie villagers, an Iron Golem facing a Zombie Golem, the Infected Core tooltip and the advancements screen.
 
 ### Changed
 
+- The mod icon is rebuilt from the Zombie Golem entity texture and Infected Core sprite.
 - The README and store description explain config keys, compatibility and multiplayer behaviour.
 - Release workflow checks the version field and runs tests; store upload only runs when the token is configured.
 

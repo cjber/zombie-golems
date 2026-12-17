@@ -20,6 +20,18 @@ Install on both server and client. The mod works in singleplayer and on multipla
 
 ## Screenshots
 
-![A Zombie Golem beside a group of zombie villagers, with an Infected Core in the hotbar](screenshots/zombie-golem.png)
+![A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns](screenshots/zombie-golem.png)
 
-*A Zombie Golem beside a group of zombie villagers, with an Infected Core in the hotbar.*
+*A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns.*
+
+![An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall](screenshots/iron-golem-vs-zombie-golem.png)
+
+*An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall.*
+
+![The Infected Core tooltip in the inventory](screenshots/infected-core-tooltip.png)
+
+*The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%.*
+
+![The advancements screen with both Zombie Golems advancements completed](screenshots/advancements.png)
+
+*The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open.*

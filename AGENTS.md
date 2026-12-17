@@ -11,6 +11,7 @@ and an Infected Core cuts hostile spawns nearby while carried.
 ./gradlew spotlessCheck build  # gate: format check, compile with -Xlint:all -Werror, unit tests, jar in build/libs
 ./gradlew runGametest          # headless server game tests
 ./gradlew runClient            # client check; use xvfb-run on a headless machine
+scripts/capture.sh             # rebuild docs/screenshots on Xvfb from a fresh flat world
 ```
 
 Release: bump `version` in `gradle.properties` and add its `CHANGELOG.md` section, commit on `main`, then
@@ -25,6 +26,7 @@ jar and publishes the GitHub release, plus CurseForge when `CURSEFORGE_TOKEN` is
 - Keep chance, area and config clamping logic free of Minecraft types where possible so JUnit covers it.
 - Every user-facing change adds a bullet under `## [Unreleased]` in CHANGELOG.md.
 - A mixin states why the loader API cannot do the job.
+- `src/capture` is a test-only Fabric mod for `scripts/capture.sh`; it stays out of the release jar.
 
 ## Standards
 
@@ -34,4 +36,4 @@ jar and publishes the GitHub release, plus CurseForge when `CURSEFORGE_TOKEN` is
 
 ## Waivers
 
-- MOD-11: captures are taken by hand from the running game; no `scripts/capture.*` automation is kept.
+None.

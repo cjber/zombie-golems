@@ -7,9 +7,9 @@ Zombie Golems is a Fabric mod for Minecraft 1.21.1. Zombie villagers sometimes r
 [![CI](https://github.com/cjber/zombie-golems/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/zombie-golems/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/zombie-golems)](https://github.com/cjber/zombie-golems/releases)
 
-![A Zombie Golem beside a group of zombie villagers, with an Infected Core in the hotbar](docs/screenshots/zombie-golem.png)
+![A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns](docs/screenshots/zombie-golem.png)
 
-*A Zombie Golem beside a group of zombie villagers, with an Infected Core in the hotbar.*
+*A Zombie Golem with four zombie villagers under a wooden shelter lit by two lanterns.*
 
 ## Install
 
@@ -27,6 +27,20 @@ Find a group of zombie villagers and wait. After a few cycles a Zombie Golem ris
 | **Rising from infected villagers** | Every 5 seconds loaded adult zombie villagers have a chance to raise a golem beside them. One villager has a 1% chance; each additional zombie villager within 16 blocks adds 1%, up to 10%. At most 2 zombie golems stay near a group within 32 blocks. Peaceful difficulty stops golem rising. |
 | **Infected Core** | Zombie golems always drop an Infected Core, along with 2 to 4 iron ingots and 0 to 2 poppies. Looting adds extra iron ingots. Carrying an Infected Core in your inventory reduces hostile natural monster spawns within 32 blocks by 75%. |
 | **Advancements** | Two advancements track defeating a Zombie Golem and collecting an Infected Core. |
+
+## Screenshots
+
+![An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall](docs/screenshots/iron-golem-vs-zombie-golem.png)
+
+*An Iron Golem and a Zombie Golem on grass in daylight, facing each other in front of a cobblestone wall.*
+
+![The Infected Core tooltip in the inventory](docs/screenshots/infected-core-tooltip.png)
+
+*The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%.*
+
+![The advancements screen with both Zombie Golems advancements completed](docs/screenshots/advancements.png)
+
+*The advancements screen with Rust and Moss and Core Collection completed and the Core Collection description open.*
 
 ## Config
 
@@ -58,6 +72,7 @@ Minecraft 1.21.1 with Fabric Loader and Fabric API. The mod runs on the server a
 ./gradlew spotlessCheck build  # format check, compile with warnings as errors, unit tests, jar in build/libs
 ./gradlew runGametest          # headless server game tests
 ./gradlew runClient            # the game with the mod loaded
+scripts/capture.sh             # rebuild docs/screenshots on Xvfb
 ```
 
 Pure spawning, suppression and config rules live under `src/main/java/dev/cjber/zombiegolems/logic` and `config` with JUnit coverage. Game behaviour is covered by Fabric gametests in `src/gametest`.
