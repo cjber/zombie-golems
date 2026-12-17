@@ -4,16 +4,18 @@ import dev.cjber.zombiegolems.config.ZombieGolemsConfig;
 import dev.cjber.zombiegolems.entity.ZombieGolemEntity;
 import dev.cjber.zombiegolems.logic.GolemSpawnMath;
 import dev.cjber.zombiegolems.registry.ModEntities;
+import dev.cjber.zombiegolems.registry.ModTags;
 import java.util.List;
 import java.util.function.DoubleSupplier;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.block.BlockState;
-import net.minecraft.entity.EntityType;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.ZombieVillagerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.TypeFilter;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
@@ -40,21 +42,24 @@ public final class GolemSpawner {
         || !world.getGameRules().getBoolean(GameRules.DO_MOB_SPAWNING)) {
       return;
     }
-    List<? extends ZombieVillagerEntity> villagers =
-        world.getEntitiesByType(
-            EntityType.ZOMBIE_VILLAGER,
-            villager -> villager.isAlive() && !villager.isConverting() && !villager.isBaby());
-    for (ZombieVillagerEntity villager : villagers) {
+    List<? extends MobEntity> villagers =
+        world.getEntitiesByType(TypeFilter.instanceOf(MobEntity.class), GolemSpawner::canRaise);
+    for (MobEntity villager : villagers) {
       trySpawn(world, villager, config, rollSupplier.getAsDouble());
     }
   }
 
+  /** A living, adult mob from the golem_raisers tag that is not turning into something else. */
+  public static boolean canRaise(MobEntity mob) {
+    return mob.isAlive()
+        && !mob.isBaby()
+        && mob.getType().isIn(ModTags.GOLEM_RAISERS)
+        && !(mob instanceof ZombieVillagerEntity zombieVillager && zombieVillager.isConverting());
+  }
+
   public static boolean trySpawn(
-      ServerWorld world, ZombieVillagerEntity villager, ZombieGolemsConfig config, double roll) {
-    if (world.getDifficulty() == Difficulty.PEACEFUL
-        || !villager.isAlive()
-        || villager.isConverting()
-        || villager.isBaby()) {
+      ServerWorld world, MobEntity villager, ZombieGolemsConfig config, double roll) {
+    if (world.getDifficulty() == Difficulty.PEACEFUL || !canRaise(villager)) {
       return false;
     }
     int nearbyVillagers = countNearbyVillagers(world, villager, config.villagerScanRadius);
@@ -82,42 +87,37 @@ public final class GolemSpawner {
     if (!world.spawnEntity(golem)) {
       return false;
     }
-    world.playSound(
-        null,
-        spawnPos,
-        SoundEvents.ENTITY_ZOMBIE_VILLAGER_CONVERTED,
-        SoundCategory.HOSTILE,
-        1.0F,
-        0.8F);
-    world.spawnParticles(
-        ParticleTypes.SMOKE,
-        spawnPos.getX() + 0.5,
-        spawnPos.getY() + 1.0,
-        spawnPos.getZ() + 0.5,
-        16,
-        0.45,
-        0.9,
-        0.45,
-        0.02);
+    announceRising(world, spawnPos);
     return true;
   }
 
-  public static int countNearbyVillagers(
-      ServerWorld world, ZombieVillagerEntity villager, double radius) {
+  /** The sound and smoke that mark a Zombie Golem rising at a position. */
+  public static void announceRising(ServerWorld world, BlockPos pos) {
+    world.playSound(
+        null, pos, SoundEvents.ENTITY_ZOMBIE_VILLAGER_CONVERTED, SoundCategory.HOSTILE, 1.0F, 0.8F);
+    world.spawnParticles(
+        ParticleTypes.LARGE_SMOKE,
+        pos.getX() + 0.5,
+        pos.getY() + 1.0,
+        pos.getZ() + 0.5,
+        24,
+        0.5,
+        1.0,
+        0.5,
+        0.02);
+  }
+
+  public static int countNearbyVillagers(ServerWorld world, MobEntity villager, double radius) {
     double radiusSquared = radius * radius;
     return world
-        .getEntitiesByType(
-            EntityType.ZOMBIE_VILLAGER,
-            other ->
-                other.isAlive()
-                    && !other.isConverting()
-                    && !other.isBaby()
-                    && other.squaredDistanceTo(villager) <= radiusSquared)
+        .getEntitiesByClass(
+            MobEntity.class,
+            villager.getBoundingBox().expand(radius),
+            other -> canRaise(other) && other.squaredDistanceTo(villager) <= radiusSquared)
         .size();
   }
 
-  public static int countNearbyGolems(
-      ServerWorld world, ZombieVillagerEntity villager, double radius) {
+  public static int countNearbyGolems(ServerWorld world, MobEntity villager, double radius) {
     double radiusSquared = radius * radius;
     return world
         .getEntitiesByType(
@@ -127,7 +127,7 @@ public final class GolemSpawner {
   }
 
   private static BlockPos findSpawnPos(
-      ServerWorld world, ZombieVillagerEntity villager, ZombieGolemEntity golem) {
+      ServerWorld world, MobEntity villager, ZombieGolemEntity golem) {
     BlockPos origin = villager.getBlockPos();
     Random random = world.random;
     for (int attempt = 0; attempt < SPAWN_ATTEMPTS; attempt++) {

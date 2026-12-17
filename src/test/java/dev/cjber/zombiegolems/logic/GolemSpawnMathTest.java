@@ -46,4 +46,12 @@ class GolemSpawnMathTest {
     assertFalse(GolemSpawnMath.underCap(3, 2));
     assertFalse(GolemSpawnMath.underCap(0, 0));
   }
+
+  @Test
+  void villagerInfectionFollowsTheVanillaZombieRule() {
+    assertEquals(0.0, GolemSpawnMath.villagerInfectionChance(0), 0.0);
+    assertEquals(0.0, GolemSpawnMath.villagerInfectionChance(1), 0.0);
+    assertEquals(0.5, GolemSpawnMath.villagerInfectionChance(2), 0.0);
+    assertEquals(1.0, GolemSpawnMath.villagerInfectionChance(3), 0.0);
+  }
 }

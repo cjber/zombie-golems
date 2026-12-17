@@ -26,6 +26,9 @@ public final class ZombieGolemsConfig {
   public double golemMovementSpeed = 0.25;
   public double coreRadius = 32.0;
   public double coreSpawnReduction = 0.75;
+  public int cureTicks = 3600;
+  public double ironGolemInfectionChance = 0.5;
+  public boolean golemsInfectVillagers = true;
 
   public static ZombieGolemsConfig load() {
     Path path = FabricLoader.getInstance().getConfigDir().resolve("zombiegolems.json");
@@ -59,6 +62,8 @@ public final class ZombieGolemsConfig {
     golemMovementSpeed = bounded(golemMovementSpeed, 0.25, 0.01, 2.0);
     coreRadius = bounded(coreRadius, 32.0, 1.0, 128.0);
     coreSpawnReduction = bounded(coreSpawnReduction, 0.75, 0.0, 1.0);
+    cureTicks = clamp(cureTicks, 1, 72000);
+    ironGolemInfectionChance = bounded(ironGolemInfectionChance, 0.5, 0.0, 1.0);
   }
 
   private static int clamp(int value, int min, int max) {

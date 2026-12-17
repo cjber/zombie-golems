@@ -1,5 +1,6 @@
 package dev.cjber.zombiegolems.capture;
 
+import dev.cjber.zombiegolems.server.GolemSpawner;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -68,7 +69,10 @@ public final class CaptureClient implements ClientModInitializer {
     ZOMBIE_GOLEM,
     IRON_GOLEM_DUEL,
     INFECTED_CORE_TOOLTIP,
-    ADVANCEMENTS
+    ADVANCEMENTS,
+    GOLEM_RISING,
+    GOLEM_CURING,
+    CORE_DROP
   }
 
   private record Shot(
@@ -120,7 +124,10 @@ public final class CaptureClient implements ClientModInitializer {
           new Shot("zombie-golem", Scene.ZOMBIE_GOLEM, false, false, 70, 30),
           new Shot("iron-golem-vs-zombie-golem", Scene.IRON_GOLEM_DUEL, false, false, 70, 30),
           new Shot("infected-core-tooltip", Scene.INFECTED_CORE_TOOLTIP, true, false, 60, 40),
-          new Shot("advancements", Scene.ADVANCEMENTS, true, false, 80, 40));
+          new Shot("advancements", Scene.ADVANCEMENTS, true, false, 80, 40),
+          new Shot("golem-rising", Scene.GOLEM_RISING, false, false, 70, 6),
+          new Shot("golem-curing", Scene.GOLEM_CURING, false, false, 70, 30),
+          new Shot("infected-core-drop", Scene.CORE_DROP, false, false, 70, 30));
 
   private static boolean enabled;
   private static int state;
@@ -656,6 +663,18 @@ public final class CaptureClient implements ClientModInitializer {
           execute(server, "difficulty peaceful");
           setupAdvancements(server);
         }
+        case GOLEM_RISING -> {
+          execute(server, "time set 13000");
+          setupRising(server, world, VIEWS.get(1));
+        }
+        case GOLEM_CURING -> {
+          execute(server, "time set 6000");
+          setupCuring(server, world, VIEWS.get(0));
+        }
+        case CORE_DROP -> {
+          execute(server, "time set 6000");
+          setupCoreDrop(server, world, VIEWS.get(2));
+        }
       }
     });
     LOGGER.info("Set up scene for {}", shot.name());
@@ -707,16 +726,72 @@ public final class CaptureClient implements ClientModInitializer {
 
   private static void summon(
       IntegratedServer server, String entity, double x, int y, double z, float yaw) {
+    summon(server, entity, x, y, z, yaw, "");
+  }
+
+  private static void summon(
+      IntegratedServer server,
+      String entity,
+      double x,
+      int y,
+      double z,
+      float yaw,
+      String extraNbt) {
     execute(
         server,
         String.format(
             Locale.ROOT,
-            "summon %s %.2f %d %.2f {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,Tags:[\"zg_capture\"],Rotation:[%.1ff,0f]}",
+            "summon %s %.2f %d %.2f {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,Tags:[\"zg_capture\"],Rotation:[%.1ff,0f]%s}",
             entity,
             x,
             y,
             z,
-            yaw));
+            yaw,
+            extraNbt));
+  }
+
+  /** Zombie villagers stand ready; the golem itself rises when the shot is framed. */
+  private static void setupRising(IntegratedServer server, ServerWorld world, View view) {
+    double subjectX = view.camX() + view.forwardX() * SUBJECT_DISTANCE;
+    double subjectZ = view.camZ() + view.forwardZ() * SUBJECT_DISTANCE;
+    double rightX = -view.forwardZ();
+    double rightZ = view.forwardX();
+    double[][] villagers = {
+      {-2.4, 0.9, -10.0}, {2.4, 0.9, 10.0}, {-1.3, -0.8, 20.0}, {1.3, -0.8, -20.0}
+    };
+    for (double[] offset : villagers) {
+      double x = subjectX + rightX * offset[0] + view.forwardX() * offset[1];
+      double z = subjectZ + rightZ * offset[0] + view.forwardZ() * offset[1];
+      float yaw = (float) (yawTo(x, z, subjectX, subjectZ) + offset[2]);
+      summon(server, "minecraft:zombie_villager", x, surfaceY(world, x, z), z, yaw);
+    }
+  }
+
+  private static void setupCuring(IntegratedServer server, ServerWorld world, View view) {
+    double subjectX = view.camX() + view.forwardX() * SUBJECT_DISTANCE;
+    double subjectZ = view.camZ() + view.forwardZ() * SUBJECT_DISTANCE;
+    float yaw = (float) yawTo(subjectX, subjectZ, view.camX(), view.camZ());
+    summon(
+        server,
+        "zombiegolems:zombie_golem",
+        subjectX,
+        surfaceY(world, subjectX, subjectZ),
+        subjectZ,
+        yaw,
+        ",CureTicks:3000,active_effects:[{id:\"minecraft:strength\",duration:3000,show_particles:1b}]");
+  }
+
+  private static void setupCoreDrop(IntegratedServer server, ServerWorld world, View view) {
+    double subjectX = view.camX() + view.forwardX() * SUBJECT_DISTANCE;
+    double subjectZ = view.camZ() + view.forwardZ() * SUBJECT_DISTANCE;
+    float yaw = (float) yawTo(subjectX, subjectZ, view.camX(), view.camZ());
+    summon(
+        server,
+        "zombiegolems:zombie_golem",
+        subjectX,
+        surfaceY(world, subjectX, subjectZ),
+        subjectZ,
+        yaw);
   }
 
   private static double yawTo(double fromX, double fromZ, double toX, double toZ) {
@@ -743,7 +818,9 @@ public final class CaptureClient implements ClientModInitializer {
         switch (shot.scene()) {
           case ZOMBIE_GOLEM -> VIEWS.get(0);
           case IRON_GOLEM_DUEL -> VIEWS.get(1);
-          case INFECTED_CORE_TOOLTIP, ADVANCEMENTS -> VIEWS.get(2);
+          case INFECTED_CORE_TOOLTIP, ADVANCEMENTS, CORE_DROP -> VIEWS.get(2);
+          case GOLEM_RISING -> VIEWS.get(1);
+          case GOLEM_CURING -> VIEWS.get(0);
         };
     server.executeSync(() -> {
       ServerWorld world = server.getOverworld();
@@ -763,6 +840,13 @@ public final class CaptureClient implements ClientModInitializer {
                 lookX,
                 Math.max(view.camGround(), lookGround) + 1.4,
                 lookZ));
+      } else if (shot.scene() == Scene.CORE_DROP) {
+        // Close and low so the dropped items are readable; the golem dies in front of the lens.
+        double camX = subjectX - view.forwardX() * 3.4;
+        double camZ = subjectZ - view.forwardZ() * 3.4;
+        execute(
+            server, look(camX, subjectGround + 1.5, camZ, subjectX, subjectGround + 0.9, subjectZ));
+        execute(server, "kill @e[tag=zg_capture,type=zombiegolems:zombie_golem]");
       } else {
         execute(
             server,
@@ -773,6 +857,13 @@ public final class CaptureClient implements ClientModInitializer {
                 subjectX,
                 subjectGround + 1.35,
                 subjectZ));
+        if (shot.scene() == Scene.GOLEM_RISING) {
+          float yaw = (float) yawTo(subjectX, subjectZ, view.camX(), view.camZ());
+          summon(server, "zombiegolems:zombie_golem", subjectX, subjectGround, subjectZ, yaw);
+          GolemSpawner.announceRising(
+              world,
+              new BlockPos(MathHelper.floor(subjectX), subjectGround, MathHelper.floor(subjectZ)));
+        }
       }
     });
   }

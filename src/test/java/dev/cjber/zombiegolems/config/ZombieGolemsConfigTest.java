@@ -1,6 +1,7 @@
 package dev.cjber.zombiegolems.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -23,6 +24,9 @@ class ZombieGolemsConfigTest {
     assertEquals(0.25, config.golemMovementSpeed, EPSILON);
     assertEquals(32.0, config.coreRadius, EPSILON);
     assertEquals(0.75, config.coreSpawnReduction, EPSILON);
+    assertEquals(3600, config.cureTicks);
+    assertEquals(0.5, config.ironGolemInfectionChance, EPSILON);
+    assertTrue(config.golemsInfectVillagers);
   }
 
   @Test
@@ -40,7 +44,11 @@ class ZombieGolemsConfigTest {
     config.golemMovementSpeed = 99.0;
     config.coreRadius = 999.0;
     config.coreSpawnReduction = -0.5;
+    config.cureTicks = 0;
+    config.ironGolemInfectionChance = 3.0;
     config.sanitize();
+    assertEquals(1, config.cureTicks);
+    assertEquals(1.0, config.ironGolemInfectionChance, EPSILON);
     assertEquals(1, config.spawnIntervalTicks);
     assertEquals(64.0, config.villagerScanRadius, EPSILON);
     assertEquals(0.0, config.baseSpawnChance, EPSILON);
@@ -66,7 +74,9 @@ class ZombieGolemsConfigTest {
     config.golemMovementSpeed = Double.NaN;
     config.coreRadius = Double.NaN;
     config.coreSpawnReduction = Double.NaN;
+    config.ironGolemInfectionChance = Double.NaN;
     config.sanitize();
+    assertEquals(0.5, config.ironGolemInfectionChance, EPSILON);
     assertEquals(16.0, config.villagerScanRadius, EPSILON);
     assertEquals(0.01, config.baseSpawnChance, EPSILON);
     assertEquals(32.0, config.golemCheckRadius, EPSILON);

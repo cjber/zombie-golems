@@ -8,7 +8,7 @@ if [ -z "${JAVA_HOME:-}" ] && [ -x /usr/lib/jvm/java-21-openjdk/bin/java ]; then
   export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 fi
 
-shots=(zombie-golem iron-golem-vs-zombie-golem infected-core-tooltip advancements)
+shots=(zombie-golem iron-golem-vs-zombie-golem infected-core-tooltip advancements golem-rising golem-curing infected-core-drop)
 rm -rf run/saves/zombie-golems-capture
 rm -f run/config/zombiegolems.json
 mkdir -p run/docs/screenshots run/logs docs/screenshots

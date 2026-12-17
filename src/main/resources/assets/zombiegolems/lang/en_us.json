@@ -3,6 +3,7 @@
   "item.zombiegolems.infected_core": "Infected Core",
   "item.zombiegolems.infected_core.tooltip": "Cuts hostile spawns within %s blocks by %s%% while carried.",
   "item.zombiegolems.zombie_golem_spawn_egg": "Zombie Golem Spawn Egg",
+  "tag.item.zombiegolems.golem_cures": "Zombie Golem Cures",
   "advancements.zombiegolems.root.title": "Rust and Moss",
   "advancements.zombiegolems.root.description": "Defeat a Zombie Golem.",
   "advancements.zombiegolems.infected_core.title": "Core Collection",

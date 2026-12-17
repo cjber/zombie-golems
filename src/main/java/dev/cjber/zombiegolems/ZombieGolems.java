@@ -4,6 +4,7 @@ import dev.cjber.zombiegolems.config.ZombieGolemsConfig;
 import dev.cjber.zombiegolems.registry.ModEntities;
 import dev.cjber.zombiegolems.registry.ModItems;
 import dev.cjber.zombiegolems.server.GolemSpawner;
+import dev.cjber.zombiegolems.server.Infection;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
@@ -28,5 +29,6 @@ public final class ZombieGolems implements ModInitializer {
     ModEntities.register();
     ModItems.register();
     GolemSpawner.register(config);
+    Infection.register(config);
   }
 }

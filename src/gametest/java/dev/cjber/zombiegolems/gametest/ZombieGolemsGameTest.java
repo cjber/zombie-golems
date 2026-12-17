@@ -7,6 +7,7 @@ import dev.cjber.zombiegolems.logic.GolemSpawnMath;
 import dev.cjber.zombiegolems.logic.SpawnSuppression;
 import dev.cjber.zombiegolems.registry.ModEntities;
 import dev.cjber.zombiegolems.registry.ModItems;
+import dev.cjber.zombiegolems.registry.ModTags;
 import dev.cjber.zombiegolems.server.GolemSpawner;
 import dev.cjber.zombiegolems.server.InfectedCoreSuppression;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
@@ -14,10 +15,14 @@ import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.Monster;
+import net.minecraft.entity.mob.ZombieEntity;
 import net.minecraft.entity.mob.ZombieVillagerEntity;
 import net.minecraft.entity.passive.IronGolemEntity;
 import net.minecraft.entity.passive.VillagerEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -27,9 +32,11 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.test.GameTest;
 import net.minecraft.test.TestContext;
+import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.GameMode;
 
 public class ZombieGolemsGameTest implements FabricGameTest {
   private static void buildFloor(TestContext context) {
@@ -304,6 +311,216 @@ public class ZombieGolemsGameTest implements FabricGameTest {
     if (SpawnSuppression.cancelsSpawn(0.8, suppression)) {
       throw new AssertionError("a roll above the suppression chance should be allowed");
     }
+    context.complete();
+  }
+
+  private static ZombieGolemEntity findZombieGolem(ServerWorld world, BlockPos near) {
+    return world
+        .getEntitiesByType(
+            ModEntities.ZOMBIE_GOLEM,
+            golem -> golem.isAlive() && golem.getBlockPos().getSquaredDistance(near) <= 36.0)
+        .stream()
+        .findFirst()
+        .orElse(null);
+  }
+
+  @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 100, batchId = "zombie_golems_tags")
+  public void tagsLetOtherModsOptIn(TestContext context) {
+    if (!EntityType.ZOMBIE_VILLAGER.isIn(ModTags.GOLEM_RAISERS)) {
+      throw new AssertionError("zombie villagers should be in golem_raisers");
+    }
+    if (EntityType.ZOMBIE.isIn(ModTags.GOLEM_RAISERS)) {
+      throw new AssertionError("plain zombies should not raise golems");
+    }
+    for (EntityType<?> infector :
+        java.util.List.of(
+            EntityType.ZOMBIE,
+            EntityType.HUSK,
+            EntityType.DROWNED,
+            EntityType.ZOMBIE_VILLAGER,
+            ModEntities.ZOMBIE_GOLEM)) {
+      if (!infector.isIn(ModTags.GOLEM_INFECTORS)) {
+        throw new AssertionError(infector + " should be in golem_infectors");
+      }
+    }
+    if (!EntityType.IRON_GOLEM.isIn(ModTags.INFECTABLE_GOLEMS)) {
+      throw new AssertionError("iron golems should be in infectable_golems");
+    }
+    if (!Items.GOLDEN_APPLE.getDefaultStack().isIn(ModTags.GOLEM_CURES)
+        || !Items.IRON_BLOCK.getDefaultStack().isIn(ModTags.GOLEM_CURES)
+        || Items.APPLE.getDefaultStack().isIn(ModTags.GOLEM_CURES)) {
+      throw new AssertionError("golem_cures should hold golden apples and iron blocks only");
+    }
+    context.complete();
+  }
+
+  @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 100, batchId = "zombie_golems_non_raiser")
+  public void mobsOutsideTheRaiserTagDoNotRaiseGolems(TestContext context) {
+    buildFloor(context);
+    clearTestEntities(context);
+    ServerWorld world = context.getWorld();
+    world.getServer().setDifficulty(Difficulty.NORMAL, true);
+    ZombieEntity zombie = context.spawnMob(EntityType.ZOMBIE, 3, 1, 3);
+    if (GolemSpawner.trySpawn(world, zombie, ZombieGolems.config(), 0.0)) {
+      throw new AssertionError("a plain zombie raised a zombie golem");
+    }
+    zombie.discard();
+    context.complete();
+  }
+
+  @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200, batchId = "zombie_golems_cure")
+  public void weaknessAndAGoldenAppleCureAZombieGolem(TestContext context) {
+    buildFloor(context);
+    clearTestEntities(context);
+    ServerWorld world = context.getWorld();
+    world.getServer().setDifficulty(Difficulty.NORMAL, true);
+    PlayerEntity player = context.createMockPlayer(GameMode.SURVIVAL);
+    ZombieGolemEntity golem = context.spawnMob(ModEntities.ZOMBIE_GOLEM, 3, 1, 3);
+    BlockPos start = golem.getBlockPos();
+
+    player.setStackInHand(Hand.MAIN_HAND, new ItemStack(Items.GOLDEN_APPLE, 2));
+    player.interact(golem, Hand.MAIN_HAND);
+    if (golem.isCuring()) {
+      throw new AssertionError("a golden apple cured a golem that was not weakened");
+    }
+    golem.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 600));
+    player.setStackInHand(Hand.MAIN_HAND, new ItemStack(Items.APPLE));
+    player.interact(golem, Hand.MAIN_HAND);
+    if (golem.isCuring()) {
+      throw new AssertionError("a plain apple cured a weakened golem");
+    }
+    ItemStack apples = new ItemStack(Items.GOLDEN_APPLE, 2);
+    player.setStackInHand(Hand.MAIN_HAND, apples);
+    player.interact(golem, Hand.MAIN_HAND);
+    if (!golem.isCuring()) {
+      throw new AssertionError("a golden apple did not start curing a weakened golem");
+    }
+    if (apples.getCount() != 1) {
+      throw new AssertionError("curing should use one golden apple, left " + apples.getCount());
+    }
+    if (golem.hasStatusEffect(StatusEffects.WEAKNESS)
+        || !golem.hasStatusEffect(StatusEffects.STRENGTH)) {
+      throw new AssertionError("curing should swap weakness for strength like a zombie villager");
+    }
+    if (golem.canTarget(player)) {
+      throw new AssertionError("a curing golem should stop attacking");
+    }
+    golem.startCuring(5);
+    context.waitAndRun(
+        20,
+        () -> {
+          if (!golem.isRemoved()) {
+            throw new AssertionError("the cured zombie golem should be replaced");
+          }
+          if (findZombieGolem(world, start) != null) {
+            throw new AssertionError("a zombie golem is still standing after the cure");
+          }
+          IronGolemEntity cured =
+              world
+                  .getEntitiesByType(
+                      EntityType.IRON_GOLEM,
+                      iron -> iron.getBlockPos().getSquaredDistance(start) <= 36.0)
+                  .stream()
+                  .findFirst()
+                  .orElseThrow(() -> new AssertionError("no iron golem after the cure"));
+          if (cured instanceof Monster) {
+            throw new AssertionError("the cured golem should not be hostile");
+          }
+          clearTestEntities(context);
+          context.complete();
+        });
+  }
+
+  @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 100, batchId = "zombie_golems_infect_iron")
+  public void ironGolemKilledByAZombieBecomesAZombieGolem(TestContext context) {
+    buildFloor(context);
+    clearTestEntities(context);
+    ServerWorld world = context.getWorld();
+    world.getServer().setDifficulty(Difficulty.NORMAL, true);
+    ZombieGolemsConfig config = ZombieGolems.config();
+    double previous = config.ironGolemInfectionChance;
+    try {
+      config.ironGolemInfectionChance = 1.0;
+      ZombieEntity zombie = context.spawnMob(EntityType.ZOMBIE, 2, 1, 2);
+      IronGolemEntity iron = context.spawnMob(EntityType.IRON_GOLEM, 4, 1, 4);
+      BlockPos spot = iron.getBlockPos();
+      iron.damage(world.getDamageSources().mobAttack(zombie), 10000.0F);
+      if (findZombieGolem(world, spot) == null) {
+        throw new AssertionError("an iron golem killed by a zombie did not become a zombie golem");
+      }
+      if (!iron.isRemoved()) {
+        throw new AssertionError("the original iron golem should be replaced");
+      }
+      ZombieGolemEntity infected = findZombieGolem(world, spot);
+      infected.damage(world.getDamageSources().mobAttack(zombie), 10000.0F);
+      if (!infected.isDead()) {
+        throw new AssertionError("the zombie golem should die to the attack");
+      }
+
+      config.ironGolemInfectionChance = 0.0;
+      IronGolemEntity spared = context.spawnMob(EntityType.IRON_GOLEM, 6, 1, 6);
+      BlockPos sparedSpot = spared.getBlockPos();
+      spared.damage(world.getDamageSources().mobAttack(zombie), 10000.0F);
+      if (findZombieGolem(world, sparedSpot) != null) {
+        throw new AssertionError("infection chance 0 should leave iron golems dead");
+      }
+
+      config.ironGolemInfectionChance = 1.0;
+      IronGolemEntity other = context.spawnMob(EntityType.IRON_GOLEM, 6, 1, 2);
+      BlockPos otherSpot = other.getBlockPos();
+      other.damage(world.getDamageSources().magic(), 10000.0F);
+      if (findZombieGolem(world, otherSpot) != null) {
+        throw new AssertionError("an iron golem killed by something else became a zombie golem");
+      }
+    } finally {
+      config.ironGolemInfectionChance = previous;
+    }
+    clearTestEntities(context);
+    context.complete();
+  }
+
+  @GameTest(
+      templateName = EMPTY_STRUCTURE,
+      tickLimit = 100,
+      batchId = "zombie_golems_infect_villager")
+  public void villagerKilledByAZombieGolemBecomesAZombieVillager(TestContext context) {
+    buildFloor(context);
+    clearTestEntities(context);
+    ServerWorld world = context.getWorld();
+    ZombieGolemsConfig config = ZombieGolems.config();
+    ZombieGolemEntity golem = context.spawnMob(ModEntities.ZOMBIE_GOLEM, 2, 1, 2);
+    try {
+      world.getServer().setDifficulty(Difficulty.EASY, true);
+      VillagerEntity easy = context.spawnMob(EntityType.VILLAGER, 4, 1, 4);
+      easy.damage(world.getDamageSources().mobAttack(golem), 10000.0F);
+      if (!world.getEntitiesByType(EntityType.ZOMBIE_VILLAGER, z -> z.isAlive()).isEmpty()) {
+        throw new AssertionError("villagers should not be infected on Easy");
+      }
+
+      world.getServer().setDifficulty(Difficulty.HARD, true);
+      VillagerEntity villager = context.spawnMob(EntityType.VILLAGER, 4, 1, 4);
+      BlockPos spot = villager.getBlockPos();
+      villager.damage(world.getDamageSources().mobAttack(golem), 10000.0F);
+      if (world
+          .getEntitiesByType(
+              EntityType.ZOMBIE_VILLAGER, z -> z.getBlockPos().getSquaredDistance(spot) <= 16.0)
+          .isEmpty()) {
+        throw new AssertionError("a villager killed by a zombie golem on Hard did not turn");
+      }
+      clearTestEntities(context);
+
+      config.golemsInfectVillagers = false;
+      ZombieGolemEntity second = context.spawnMob(ModEntities.ZOMBIE_GOLEM, 2, 1, 2);
+      VillagerEntity spared = context.spawnMob(EntityType.VILLAGER, 4, 1, 4);
+      spared.damage(world.getDamageSources().mobAttack(second), 10000.0F);
+      if (!world.getEntitiesByType(EntityType.ZOMBIE_VILLAGER, z -> z.isAlive()).isEmpty()) {
+        throw new AssertionError("golemsInfectVillagers=false should leave villagers dead");
+      }
+    } finally {
+      config.golemsInfectVillagers = true;
+      world.getServer().setDifficulty(Difficulty.NORMAL, true);
+    }
+    clearTestEntities(context);
     context.complete();
   }
 }
