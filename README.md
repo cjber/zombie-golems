@@ -46,10 +46,6 @@ Cure a golem the way you cure a zombie villager. Splash it with a Potion of Weak
 
 Carry an Infected Core anywhere in your inventory and hostile natural spawns within 32 blocks of you are cancelled 75% of the time. Mobs from spawners, eggs and commands are not affected. The tooltip shows the current radius and reduction. Two advancements track defeating a Zombie Golem and picking up its core.
 
-![Loot and smoke where a Zombie Golem fell](docs/screenshots/infected-core-drop.png)
-
-*Loot spilling from a defeated Zombie Golem in a cloud of smoke, with the village behind.*
-
 ![The Infected Core tooltip in the inventory over a plains village at dusk](docs/screenshots/infected-core-tooltip.png)
 
 *The Infected Core tooltip shows that carrying it cuts hostile spawns within 32 blocks by 75%.*

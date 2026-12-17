@@ -71,8 +71,7 @@ public final class CaptureClient implements ClientModInitializer {
     INFECTED_CORE_TOOLTIP,
     ADVANCEMENTS,
     GOLEM_RISING,
-    GOLEM_CURING,
-    CORE_DROP
+    GOLEM_CURING
   }
 
   private record Shot(
@@ -126,8 +125,7 @@ public final class CaptureClient implements ClientModInitializer {
           new Shot("infected-core-tooltip", Scene.INFECTED_CORE_TOOLTIP, true, false, 60, 40),
           new Shot("advancements", Scene.ADVANCEMENTS, true, false, 80, 40),
           new Shot("golem-rising", Scene.GOLEM_RISING, false, false, 70, 6),
-          new Shot("golem-curing", Scene.GOLEM_CURING, false, false, 70, 30),
-          new Shot("infected-core-drop", Scene.CORE_DROP, false, false, 70, 30));
+          new Shot("golem-curing", Scene.GOLEM_CURING, false, false, 70, 30));
 
   private static boolean enabled;
   private static int state;
@@ -671,10 +669,6 @@ public final class CaptureClient implements ClientModInitializer {
           execute(server, "time set 6000");
           setupCuring(server, world, VIEWS.get(0));
         }
-        case CORE_DROP -> {
-          execute(server, "time set 6000");
-          setupCoreDrop(server, world, VIEWS.get(2));
-        }
       }
     });
     LOGGER.info("Set up scene for {}", shot.name());
@@ -781,19 +775,6 @@ public final class CaptureClient implements ClientModInitializer {
         ",CureTicks:3000,active_effects:[{id:\"minecraft:strength\",duration:3000,show_particles:1b}]");
   }
 
-  private static void setupCoreDrop(IntegratedServer server, ServerWorld world, View view) {
-    double subjectX = view.camX() + view.forwardX() * SUBJECT_DISTANCE;
-    double subjectZ = view.camZ() + view.forwardZ() * SUBJECT_DISTANCE;
-    float yaw = (float) yawTo(subjectX, subjectZ, view.camX(), view.camZ());
-    summon(
-        server,
-        "zombiegolems:zombie_golem",
-        subjectX,
-        surfaceY(world, subjectX, subjectZ),
-        subjectZ,
-        yaw);
-  }
-
   private static double yawTo(double fromX, double fromZ, double toX, double toZ) {
     return Math.toDegrees(Math.atan2(-(toX - fromX), toZ - fromZ));
   }
@@ -818,7 +799,7 @@ public final class CaptureClient implements ClientModInitializer {
         switch (shot.scene()) {
           case ZOMBIE_GOLEM -> VIEWS.get(0);
           case IRON_GOLEM_DUEL -> VIEWS.get(1);
-          case INFECTED_CORE_TOOLTIP, ADVANCEMENTS, CORE_DROP -> VIEWS.get(2);
+          case INFECTED_CORE_TOOLTIP, ADVANCEMENTS -> VIEWS.get(2);
           case GOLEM_RISING -> VIEWS.get(1);
           case GOLEM_CURING -> VIEWS.get(0);
         };
@@ -840,13 +821,6 @@ public final class CaptureClient implements ClientModInitializer {
                 lookX,
                 Math.max(view.camGround(), lookGround) + 1.4,
                 lookZ));
-      } else if (shot.scene() == Scene.CORE_DROP) {
-        // Close and low so the dropped items are readable; the golem dies in front of the lens.
-        double camX = subjectX - view.forwardX() * 3.4;
-        double camZ = subjectZ - view.forwardZ() * 3.4;
-        execute(
-            server, look(camX, subjectGround + 1.5, camZ, subjectX, subjectGround + 0.9, subjectZ));
-        execute(server, "kill @e[tag=zg_capture,type=zombiegolems:zombie_golem]");
       } else {
         execute(
             server,

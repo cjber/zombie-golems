@@ -44,12 +44,6 @@
       "featured": false
     },
     {
-      "file": "docs/screenshots/infected-core-drop.png",
-      "title": "Drops",
-      "description": "Loot spilling from a defeated Zombie Golem in a cloud of smoke, with the village behind.",
-      "featured": false
-    },
-    {
       "file": "docs/screenshots/iron-golem-vs-zombie-golem.png",
       "title": "Iron Golem and Zombie Golem",
       "description": "An Iron Golem and a Zombie Golem facing each other on a path in a plains village in daylight.",
