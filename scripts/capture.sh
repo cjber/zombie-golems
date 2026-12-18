@@ -32,7 +32,7 @@ trap cleanup EXIT INT TERM
 
 setsid env ZOMBIEGOLEMS_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null \
   timeout --signal=TERM --kill-after=15s 600s \
-  xvfb-run -a -s "-screen 0 1600x900x24" nice ./gradlew --no-daemon runCaptureClient --console=plain \
+  xvfb-run -a -n "$((400 + RANDOM % 400))" -s "-screen 0 1600x900x24" nice ./gradlew --no-daemon runCaptureClient --console=plain \
   > run/capture.log 2>&1 &
 pid=$!
 if ! wait "$pid"; then
